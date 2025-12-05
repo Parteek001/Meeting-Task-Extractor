@@ -1,4 +1,3 @@
-===============================
 Backend (Spring Boot)
 ===============================
 
@@ -11,7 +10,6 @@ Dependencies (in pom.xml):
 - mysql-connector-j
 - jackson-databind
 
-===============================
 Python – Local Whisper (Optional)
 ===============================
 
@@ -27,7 +25,6 @@ flask
 Start Whisper Server:
 python whisper_server.py
 
-===============================
 Frontend (React)
 ===============================
 
@@ -41,7 +38,6 @@ npm install bootstrap
 Run:
 npm start
 
-===============================
 MySQL Setup
 ===============================
 
@@ -51,13 +47,11 @@ Update application.properties:
  - password
  - jdbc URL
 
-===============================
 Backend Endpoints
 ===============================
 POST /api/process
 GET /api/tasks
 
-===============================
 Important Notes
 ===============================
 - Enable CORS for React
