@@ -1,0 +1,191 @@
+=====================================================
+PROJECT SETUP REQUIREMENTS — Meeting Task Extractor
+=====================================================
+
+This file lists all system-level, backend, frontend, Python (Whisper),
+and database requirements needed to set up and run this project locally.
+
+-------------------------------------
+1. SYSTEM REQUIREMENTS
+-------------------------------------
+- Java 21 or above
+- Maven 3.8+ 
+- Node.js 18+ and npm 9+
+- Python 3.10 or 3.11
+- Git
+- MySQL Server 8.0+
+- Port availability:
+    Backend: 8080
+    Frontend: 3000
+
+-------------------------------------
+2. BACKEND — SPRING BOOT REQUIREMENTS
+-------------------------------------
+Add the following dependencies in pom.xml:
+
+* Spring Boot Starter Web
+* Spring Boot Starter JPA
+* Spring Boot Starter Validation
+* MySQL Connector (mysql-connector-j)
+
+Backend folder: /backend
+
+Backend important files:
+- src/main/java/com/example/meeting/controller/MeetingController.java
+- src/main/java/com/example/meeting/service/TranscriptionService.java
+- src/main/java/com/example/meeting/service/TaskExtractionService.java
+- src/main/java/com/example/meeting/service/TaskService.java
+- src/main/java/com/example/meeting/model/*.java
+- src/main/resources/application.properties
+- src/main/resources/stt/transcribe.py
+-------------------------------------
+3. BACKEND — MySQL DATABASE SETUP
+-------------------------------------
+
+
+In application.properties:
+
+spring.datasource.url=jdbc:mysql://localhost:3306/meeting_tasks
+spring.datasource.username='meetinguser'
+spring.datasource.password='your_password'
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+
+FOR DATABASE ::-
+
+Run this script in your MySQL Workbench and don't change anything in the application.properties for username and password
+
+CREATE DATABASE meetingdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'meetinguser'@'localhost' IDENTIFIED BY 'your_password';
+GRANT ALL PRIVILEGES ON meetingdb.* TO 'meetinguser'@'localhost';
+FLUSH PRIVILEGES;
+
+
+-------------------------------------
+4. PYTHON + WHISPER LOCAL INSTALLATION
+-------------------------------------
+
+First Install Python version 3.9 or above (Minimum Requirement)
+
+After That Follow These Steps ::->
+
+Whisper is used for audio transcription.
+
+Install Python modules:
+
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+pip install openai-whisper==20231117
+pip install numpy
+pip install soundfile
+
+Verify Whisper installation:
+
+python -c "import whisper; print(whisper.load_model('base'))"
+
+Make sure FFmpeg is installed and added to PATH.
+
+-------------------------------------
+5. FRONTEND — REACT REQUIREMENTS
+-------------------------------------
+Create frontend folder:
+
+npx create-react-app frontend
+
+Install required modules:
+
+cd frontend
+npm install bootstrap
+npm install axios
+
+Frontend folder: /frontend  
+Main file: /frontend/src/App.js
+
+-------------------------------------
+6. FOLDER STRUCTURE (IMPORTANT)
+-------------------------------------
+/meeting-task-extractor
+    /backend
+        pom.xml
+        src/main/java/com/example/meeting/...
+        src/main/resources/application.properties
+	src/main/resources/stt/transcribe.py
+    /frontend
+        package.json
+        src/App.js
+
+-------------------------------------
+7. CORS CONFIGURATION
+-------------------------------------
+Backend must allow React (http://localhost:3000):
+
+Add in MeetingController or a GlobalConfig:
+
+@CrossOrigin(origins = "http://localhost:3000")
+
+-------------------------------------
+8. API ENDPOINTS TO TEST (POSTMAN)
+-------------------------------------
+POST  http://localhost:8080/api/meeting/process
+Params:
+    audio (file)
+    teamMembers (string JSON)
+
+GET   http://localhost:8080/api/meeting/tasks
+
+-------------------------------------
+9. SAMPLE TEAM JSON INPUT
+-------------------------------------
+[
+  {
+    "name": "Lata",
+    "role": "QA Engineer",
+    "skills": ["testing", "automation", "selenium"]
+  },
+  {
+    "name": "Rahul",
+    "role": "Backend Developer",
+    "skills": ["java", "spring", "mysql"]
+  }
+]
+
+-------------------------------------
+10. EXPECTED OUTPUT FORMAT
+-------------------------------------
+{
+  "transcriptId": 1,
+  "transcript": "Full audio text...",
+  "tasks": [
+    {
+      "title": "Create API for login",
+      "description": "Implement user auth",
+      "assignedTo": "Rahul",
+      "deadline": "2025-12-10",
+      "priority": "High",
+      "dependency": "Database setup",
+      "reason": "Requested in meeting"
+    }
+  ]
+}
+
+-------------------------------------
+11. HOW TO RUN THE PROJECT
+-------------------------------------
+1. Start MySQL server
+2. Run backend:
+    cd backend
+    mvn spring-boot:run
+3. Run frontend:
+    cd frontend
+    npm start
+4. Open browser:
+    http://localhost:3000
+
+-------------------------------------
+12. IMPORTANT NOTES
+-------------------------------------
+- Audio must be .wav or .mp3
+- Ensure CORS is enabled
+- Keep JSON array format for team members
+- Use FormData in React when sending audio file
+- Backend should be started before frontend

@@ -1,0 +1,142 @@
+Folder PATH listing for volume OS
+Volume serial number is 4691-D85C
+C:.
+|   .classpath
+|   .factorypath
+|   .gitattributes
+|   .gitignore
+|   .project
+|   HELP.md
+|   mvnw
+|   mvnw.cmd
+|   pom.xml
+|   tree.txt
+|   
++---.mvn
+|   \---wrapper
+|           maven-wrapper.properties
+|           
++---.settings
+|       org.eclipse.core.resources.prefs
+|       org.eclipse.jdt.apt.core.prefs
+|       org.eclipse.jdt.core.prefs
+|       org.eclipse.m2e.core.prefs
+|       org.eclipse.wst.common.component
+|       org.eclipse.wst.common.project.facet.core.xml
+|       org.eclipse.wst.validation.prefs
+|       org.springframework.ide.eclipse.prefs
+|       
++---src
+|   +---main
+|   |   +---java
+|   |   |   \---com
+|   |   |       \---example
+|   |   |           \---meeting
+|   |   |               |   MeetingTaskExtractorApplication.java
+|   |   |               |   ServletInitializer.java
+|   |   |               |   
+|   |   |               +---controller
+|   |   |               |       MeetingController.java
+|   |   |               |       TaskController.java
+|   |   |               |       
+|   |   |               +---dto
+|   |   |               |       TaskDto.java
+|   |   |               |       TeamMemberDto.java
+|   |   |               |       
+|   |   |               +---model
+|   |   |               |       Task.java
+|   |   |               |       TeamMember.java
+|   |   |               |       Transcript.java
+|   |   |               |       
+|   |   |               +---repository
+|   |   |               |       TaskRepository.java
+|   |   |               |       TeamMemberRepository.java
+|   |   |               |       TranscriptRepository.java
+|   |   |               |       
+|   |   |               \---service
+|   |   |                       TaskExtractionService.java
+|   |   |                       TaskService.java
+|   |   |                       TranscriptionService.java
+|   |   |                       
+|   |   +---resources
+|   |   |   |   application.properties
+|   |   |   |   
+|   |   |   +---static
+|   |   |   +---stt
+|   |   |   |       requirements.txt
+|   |   |   |       transcribe.py
+|   |   |   |       
+|   |   |   \---templates
+|   |   \---webapp
+|   |       \---WEB-INF
+|   |           \---views
+|   |                   result.jsp
+|   |                   tasks.jsp
+|   |                   uploads.jsp
+|   |                   
+|   \---test
+|       \---java
+|           \---com
+|               \---example
+|                   \---meeting_task_extractor
+|                           MeetingTaskExtractorApplicationTests.java
+|                           
+\---target
+    +---classes
+    |   |   application.properties
+    |   |   
+    |   +---com
+    |   |   \---example
+    |   |       \---meeting
+    |   |           |   MeetingTaskExtractorApplication.class
+    |   |           |   ServletInitializer.class
+    |   |           |   
+    |   |           +---controller
+    |   |           |       MeetingController$MeetingResponse.class
+    |   |           |       MeetingController.class
+    |   |           |       TaskController.class
+    |   |           |       
+    |   |           +---dto
+    |   |           |       TaskDto.class
+    |   |           |       TeamMemberDto.class
+    |   |           |       
+    |   |           +---model
+    |   |           |       Task.class
+    |   |           |       TeamMember.class
+    |   |           |       Transcript.class
+    |   |           |       
+    |   |           +---repository
+    |   |           |       TaskRepository.class
+    |   |           |       TeamMemberRepository.class
+    |   |           |       TranscriptRepository.class
+    |   |           |       
+    |   |           \---service
+    |   |                   TaskExtractionService.class
+    |   |                   TaskService.class
+    |   |                   TranscriptionService.class
+    |   |                   
+    |   \---stt
+    |           requirements.txt
+    |           transcribe.py
+    |           
+    +---generated-sources
+    |   \---annotations
+    +---generated-test-sources
+    |   \---test-annotations
+    +---m2e-wtp
+    |   \---web-resources
+    |       \---META-INF
+    |           |   MANIFEST.MF
+    |           |   
+    |           \---maven
+    |               \---com.example
+    |                   \---meeting-task-extractor
+    |                           pom.properties
+    |                           pom.xml
+    |                           
+    \---test-classes
+        \---com
+            \---example
+                \---meeting_task_extractor
+                        MeetingTaskExtractorApplicationTests.class
+                        
